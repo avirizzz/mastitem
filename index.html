@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Data Structures</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Zephyr Intro Overlay -->
+    <div id="zephyr-overlay">
+        <div class="terminal-window">
+            <h1 class="glitch" data-text="SYSTEM LOCKED">SYSTEM LOCKED</h1>
+
+            <div class="zephyr-status">
+                <span id="hack-time">00:00:00:00</span>
+                <span id="hack-ip">IP: 192.168.X.X</span>
+                <span id="hack-integ">INTEGRITY: 98%</span>
+            </div>
+
+            <div class="login-box">
+                <p>> ENTER PROTOCOL PASSWORD:</p>
+                <input type="password" id="zephyr-pass" autocomplete="off" autofocus>
+                <div id="access-msg">ACCESS GRANTED</div>
+            </div>
+            <div class="scan-line"></div>
+        </div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Info Drawer -->
+    <div id="info-drawer">
+        <button id="close-drawer">&times;</button>
+        <div class="drawer-content">
+            <!-- Dynamic Content Load Here -->
+        </div>
+    </div>
+
+    <!-- Tree Type Modal -->
+    <div id="tree-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Tree Title</h2>
+            <div id="modal-viz" class="viz-box" style="height: 300px; margin: 2rem 0; background: rgba(0,0,0,0.3);">
+            </div>
+            <p id="modal-desc" style="font-size: 1.1rem; line-height: 1.6; color: var(--text-dim);"></p>
+        </div>
+    </div>
+
+    <div class="deck-container">
+        <!-- Slide 1: Title -->
+        <article class="slide active">
+            <h1>Tree Data Structures</h1>
+            <h3>Beyond Linear Arrays</h3>
+            <p style="margin-top: 2rem; color: var(--text-dim);">Press Correct (->) to Start | F for Fullscreen</p>
+
+            <div class="slide-details">
+                <h3>Introduction Details</h3>
+                <ul>
+                    <li><strong>Why Trees?</strong> Linear structures (Arrays, Linked Lists) are efficient for simple
+                        storage but struggle with complex relationships and hierarchical data. Access is O(N) vs Tree's
+                        O(log N).</li>
+                    <li><strong>Key Insight:</strong> Trees bridge the gap between simple linear access and complex
+                        graph networks. They provide order without the chaos of cycles.</li>
+                    <li><strong>Applications:</strong>
+                        <ul>
+                            <li><strong>Databases:</strong> B-Trees and LSM Trees manage petabytes of data efficiently.
+                            </li>
+                            <li><strong>Compilers:</strong> Abstract Syntax Trees (ASTs) represent code structure.</li>
+                            <li><strong>The Internet:</strong> DOM (Document Object Model) and DNS (Domain Name System)
+                                are massive distributed trees.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 2 (NEW): Real vs Computer Tree -->
+        <article class="slide">
+            <h2>Real Tree vs. Computer Tree</h2>
+            <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 4rem;">
+
+                <!-- Real Tree -->
+                <div class="card"
+                    style="display: flex; flex-direction: column; align-items: center; border-color: var(--neon-green);">
+                    <h3 style="color: var(--neon-green);">Nature's Tree</h3>
+                    <div class="viz-box" style="width: 100%; height: 300px; background: none; border: none;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 400" style="overflow: visible;">
+                            <!-- Ground -->
+                            <line x1="20" y1="350" x2="280" y2="350" stroke="#8b4513" stroke-width="4" />
+
+                            <!-- Roots (Down) -->
+                            <path d="M150,350 Q130,380 110,390" fill="none" stroke="#8b4513" stroke-width="3" />
+                            <path d="M150,350 Q150,390 150,400" fill="none" stroke="#8b4513" stroke-width="3" />
+                            <path d="M150,350 Q170,380 190,390" fill="none" stroke="#8b4513" stroke-width="3" />
+
+                            <!-- Trunk (Up) -->
+                            <path d="M150,350 L150,250" fill="none" stroke="#8b4513" stroke-width="15" />
+                            <path d="M150,250 L120,200" fill="none" stroke="#8b4513" stroke-width="10" />
+                            <path d="M150,250 L180,200" fill="none" stroke="#8b4513" stroke-width="10" />
+
+                            <!-- Leaves (Top) -->
+                            <circle cx="120" cy="180" r="40" fill="#228b22" opacity="0.8" />
+                            <circle cx="180" cy="180" r="45" fill="#228b22" opacity="0.8" />
+                            <circle cx="150" cy="140" r="50" fill="#32cd32" opacity="0.9" />
+
+                            <!-- Label -->
+                            <text x="150" y="50" text-anchor="middle" fill="#fff" font-size="18">Grows UP</text>
+                            <text x="150" y="380" text-anchor="middle" fill="#fff" font-size="14">Roots</text>
+                        </svg>
+                    </div>
+                    <p>Root is at the <strong>BOTTOM</strong>.</p>
+                </div>
+
+                <!-- Computer Tree -->
+                <div class="card"
+                    style="display: flex; flex-direction: column; align-items: center; border-color: var(--neon-cyan);">
+                    <h3 style="color: var(--neon-cyan);">CS Tree</h3>
+                    <div class="viz-box" style="width: 100%; height: 300px; background: none; border: none;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 400" style="overflow: visible;">
+
+                            <!-- Label -->
+                            <text x="150" y="380" text-anchor="middle" fill="#fff" font-size="18">Grows DOWN</text>
+
+                            <!-- Root (Top) -->
+                            <circle cx="150" cy="50" r="25" fill="#050a14" stroke="#00f3ff" stroke-width="3" />
+                            <text x="150" y="55" text-anchor="middle" fill="#fff">ROOT</text>
+
+                            <!-- Edges (Down) -->
+                            <line x1="150" y1="75" x2="100" y2="150" stroke="#00f3ff" stroke-width="2" />
+                            <line x1="150" y1="75" x2="200" y2="150" stroke="#00f3ff" stroke-width="2" />
+
+                            <!-- L1 Nodes -->
+                            <circle cx="100" cy="150" r="20" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                            <circle cx="200" cy="150" r="20" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+
+                            <!-- L2 Edges -->
+                            <line x1="100" y1="170" x2="70" y2="250" stroke="#00f3ff" stroke-width="2" />
+                            <line x1="100" y1="170" x2="130" y2="250" stroke="#00f3ff" stroke-width="2" />
+
+                            <line x1="200" y1="170" x2="170" y2="250" stroke="#00f3ff" stroke-width="2" />
+                            <line x1="200" y1="170" x2="230" y2="250" stroke="#00f3ff" stroke-width="2" />
+
+                            <!-- Leaves (Bottom) -->
+                            <circle cx="70" cy="250" r="15" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="130" cy="250" r="15" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="170" cy="250" r="15" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="230" cy="250" r="15" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+
+                            <text x="150" y="290" text-anchor="middle" fill="#bc13fe">Leaves</text>
+                        </svg>
+                    </div>
+                    <p>Root is at the <strong>TOP</strong> (Inverted).</p>
+                </div>
+
+            </div>
+            <div class="slide-details">
+                <h3>The Inversion</h3>
+                <ul>
+                    <li><strong>Why inverted?</strong> In Computer Science, we draw hierarchies starting from the single
+                        source of truth (the Root) at the top, cascading down to details (Leaves). This mimics reading
+                        order (top to bottom).</li>
+                    <li><strong>Family Trees:</strong> Also typically drawn with ancestors at the top and descendants at
+                        the bottom (Upside down compared to nature).</li>
+                    <li><strong>Visual Metaphor:</strong> Imagine pulling a real tree out of the ground and hanging it
+                        upside down by its roots!</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 2: What is a Tree? -->
+        <article class="slide">
+            <h2>What is a Tree?</h2>
+            <div class="content-grid">
+                <ul>
+                    <li><strong>Non-Linear Data Structure:</strong> Unlike Arrays or Linked Lists, Trees store data
+                        hierarchically.</li>
+                    <li><strong>Recursive Definition:</strong> A tree is a collection of nodes starting at a root, where
+                        each node is a data structure consisting of a value and a list of references to nodes (the
+                        "children").</li>
+                    <li><strong>Graph Theory Link:</strong> A Tree is a connected, acyclic, undirected graph with N
+                        nodes and N-1 edges.</li>
+                    <li><strong>One Path:</strong> There is exactly one unique path between any two nodes.</li>
+                </ul>
+                <div class="viz-box">
+                    <svg id="tree-svg-def"></svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Definition Deep Dive</h3>
+                <ul>
+                    <li><strong>Formal Definition:</strong> A Tree $$T = (V, E)$$ is a graph that is:
+                        <ul>
+                            <li><strong>Connected:</strong> There is a path between any pair of nodes.</li>
+                            <li><strong>Acyclic:</strong> Containing no cycles.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Recursion:</strong> Every node in a tree is the root of its own subtree. This recursive
+                        property is why code for trees is often cleaner when written recursively (e.g., `maxDepth(root)
+                        = 1 + max(maxDepth(left), maxDepth(right))`).</li>
+                    <li><strong>Fail Cases:</strong> If a node has two parents, it's a DAG or General Graph. If the
+                        graph is not connected, it's a "Forest".</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 3 (NEW): Basic Terminology -->
+        <article class="slide">
+            <h2>Basic Terminology of Trees</h2>
+            <div class="content-grid">
+                <div class="viz-box" style="background: none; border: none; box-shadow: none; height: 500px;">
+                    <svg width="600" height="400" viewBox="0 0 600 400" style="overflow: visible;">
+                        <defs>
+                            <marker id="arrow-term" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#fff" />
+                            </marker>
+                        </defs>
+                        <!-- Edges -->
+                        <line x1="300" y1="50" x2="150" y2="150" stroke="#0066ff" stroke-width="2" />
+                        <line x1="300" y1="50" x2="450" y2="150" stroke="#0066ff" stroke-width="2" />
+                        <line x1="150" y1="150" x2="100" y2="250" stroke="#0066ff" stroke-width="2" />
+                        <line x1="150" y1="150" x2="200" y2="250" stroke="#0066ff" stroke-width="2" />
+                        <line x1="450" y1="150" x2="400" y2="250" stroke="#0066ff" stroke-width="2" />
+                        <line x1="450" y1="150" x2="500" y2="250" stroke="#0066ff" stroke-width="2" />
+
+                        <!-- Level Indicators -->
+                        <text x="20" y="55" fill="#888" font-size="14">Level 0 / Depth 0</text>
+                        <line x1="60" y1="50" x2="550" y2="50" stroke="#888" stroke-dasharray="2" opacity="0.2" />
+
+                        <text x="20" y="155" fill="#888" font-size="14">Level 1 / Depth 1</text>
+                        <line x1="60" y1="150" x2="550" y2="150" stroke="#888" stroke-dasharray="2" opacity="0.2" />
+
+                        <text x="20" y="255" fill="#888" font-size="14">Level 2 / Depth 2</text>
+                        <line x1="60" y1="250" x2="550" y2="250" stroke="#888" stroke-dasharray="2" opacity="0.2" />
+
+                        <!-- Nodes -->
+                        <!-- Root -->
+                        <g>
+                            <circle cx="300" cy="50" r="25" fill="#050a14" stroke="#00f3ff" stroke-width="3" />
+                            <text x="300" y="55" text-anchor="middle" fill="#00f3ff" font-weight="bold">A</text>
+                            <text x="300" y="15" text-anchor="middle" fill="#00f3ff" font-size="16"
+                                font-weight="bold">ROOT</text>
+                        </g>
+
+                        <!-- Siblings Group -->
+                        <g>
+                            <circle cx="150" cy="150" r="25" fill="#050a14" stroke="#ff00ff" stroke-width="3" />
+                            <text x="150" y="155" text-anchor="middle" fill="#ff00ff" font-weight="bold">B</text>
+
+                            <circle cx="450" cy="150" r="25" fill="#050a14" stroke="#ff00ff" stroke-width="3" />
+                            <text x="450" y="155" text-anchor="middle" fill="#ff00ff" font-weight="bold">C</text>
+
+                            <!-- Internal Node Label -->
+                            <text x="80" y="140" text-anchor="end" fill="#ff00ff" font-size="14">Internal Node</text>
+
+                            <!-- Parent/Child Label -->
+                            <!-- Shifted significantly higher and left -->
+                            <text x="190" y="80" fill="#fff" font-size="12" transform="rotate(-33 225,100)">Parent (A)
+                                -> Child (B)</text>
+                        </g>
+
+                        <!-- Leaves -->
+                        <g>
+                            <circle cx="100" cy="250" r="20" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="200" cy="250" r="20" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="400" cy="250" r="20" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+                            <circle cx="500" cy="250" r="20" fill="#050a14" stroke="#bc13fe" stroke-width="2" />
+
+                            <text x="300" y="280" text-anchor="middle" fill="#bc13fe" font-size="16"
+                                font-weight="bold">LEAF NODES</text>
+                            <path d="M100,280 Q300,320 500,280" fill="none" stroke="#bc13fe" stroke-dasharray="4" />
+                        </g>
+
+                        <!-- Annotations -->
+                        <!-- Sibling Link -->
+                        <path d="M180,150 Q300,120 420,150" fill="none" stroke="#ffff00" stroke-width="2"
+                            stroke-dasharray="5" />
+                        <text x="300" y="130" text-anchor="middle" fill="#ffff00" font-size="14">Siblings (Same
+                            Parent)</text>
+
+                        <!-- Height -->
+                        <line x1="580" y1="50" x2="580" y2="250" stroke="#00ff99" stroke-width="2" />
+                        <line x1="570" y1="50" x2="590" y2="50" stroke="#00ff99" stroke-width="2" />
+                        <line x1="570" y1="250" x2="590" y2="250" stroke="#00ff99" stroke-width="2" />
+                        <text x="585" y="150" fill="#00ff99" transform="rotate(90 585,150)" text-anchor="middle">Height
+                            = 2</text>
+
+                        <!-- Degree -->
+                        <text x="380" y="50" fill="#fff" font-size="12">Degree=2</text>
+                    </svg>
+                </div>
+                <ul style="font-size: 0.9rem;">
+                    <li><strong>Root:</strong> Topmost node (No parent).</li>
+                    <li><strong>Parent/Child:</strong> Direct predecessor/successor.</li>
+                    <li><strong>Siblings:</strong> Nodes with the same parent.</li>
+                    <li><strong>Leaf (External):</strong> Node with no children (Degree 0).</li>
+                    <li><strong>Internal Node:</strong> Node with at least one child.</li>
+                    <li><strong>Degree:</strong> Number of children a node has.</li>
+                    <li><strong>Depth:</strong> Edges from Root to node (Root depth = 0).</li>
+                    <li><strong>Level:</strong> Depth + 1 (usually).</li>
+                    <li><strong>Height:</strong> Edges on the longest path from node to a leaf.</li>
+                </ul>
+            </div>
+            <div class="slide-details">
+                <h3>Metrics Deep Dive</h3>
+                <ul>
+                    <li><strong>Height of Tree:</strong> The height of the Root node. (Empty tree = -1).</li>
+                    <li><strong>Depth vs Height:</strong> distinct concepts!
+                        <ul>
+                            <li>Depth is looking UP (towards root).</li>
+                            <li>Height is looking DOWN (towards deepest leaf).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Degree:</strong> In a binary tree, max degree is 2. In a K-ary tree, max degree is K.
+                    </li>
+                </ul>
+            </div>
+
+        </article>
+
+        <!-- Slide 4 (NEW): Memory Representation -->
+        <article class="slide">
+            <h2>How Trees are Stored in Memory</h2>
+            <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+                <!-- Linked Rep -->
+                <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+                    <h3 style="color: var(--neon-cyan);">1. Linked Representation</h3>
+                    <p style="font-size: 0.9rem;">The most common method. Nodes are scattered in memory, connected by
+                        pointers.</p>
+                    <div class="viz-box" style="flex: 1; background: none; border: none;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 200" style="overflow: visible;">
+                            <!-- Node 1 -->
+                            <g transform="translate(100, 20)">
+                                <rect x="0" y="0" width="90" height="30" fill="#222" stroke="#00f3ff"
+                                    stroke-width="2" />
+                                <line x1="30" y1="0" x2="30" y2="30" stroke="#00f3ff" />
+                                <line x1="60" y1="0" x2="60" y2="30" stroke="#00f3ff" />
+                                <text x="15" y="20" fill="#fff" font-size="10" text-anchor="middle">L</text>
+                                <text x="45" y="20" fill="#fff" font-size="12" text-anchor="middle"
+                                    font-weight="bold">10</text>
+                                <text x="75" y="20" fill="#fff" font-size="10" text-anchor="middle">R</text>
+                            </g>
+
+                            <!-- Arrows -->
+                            <path d="M115,50 Q100,80 70,80" fill="none" stroke="#00f3ff"
+                                marker-end="url(#arrow-term)" />
+                            <path d="M175,50 Q190,80 220,80" fill="none" stroke="#00f3ff"
+                                marker-end="url(#arrow-term)" />
+
+                            <!-- Node 2 -->
+                            <g transform="translate(10, 80)">
+                                <rect x="0" y="0" width="90" height="30" fill="#222" stroke="#00f3ff"
+                                    stroke-width="2" />
+                                <line x1="30" y1="0" x2="30" y2="30" stroke="#00f3ff" />
+                                <line x1="60" y1="0" x2="60" y2="30" stroke="#00f3ff" />
+                                <text x="45" y="20" fill="#fff" font-size="12" text-anchor="middle">5</text>
+                            </g>
+                            <!-- Node 3 -->
+                            <g transform="translate(190, 80)">
+                                <rect x="0" y="0" width="90" height="30" fill="#222" stroke="#00f3ff"
+                                    stroke-width="2" />
+                                <line x1="30" y1="0" x2="30" y2="30" stroke="#00f3ff" />
+                                <line x1="60" y1="0" x2="60" y2="30" stroke="#00f3ff" />
+                                <text x="45" y="20" fill="#fff" font-size="12" text-anchor="middle">20</text>
+                            </g>
+                            <text x="150" y="150" fill="#888" font-size="12" text-anchor="middle">Flexible Size,
+                                Non-contiguous</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Array Rep -->
+                <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+                    <h3 style="color: var(--neon-pink);">2. Array Representation</h3>
+                    <p style="font-size: 0.9rem;">Best for Complete Binary Trees (like Heaps). Implicit structure.</p>
+                    <div class="viz-box" style="flex: 1; background: none; border: none;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 200" style="overflow: visible;">
+                            <!-- The Array -->
+                            <g transform="translate(10, 100)">
+                                <rect x="0" y="0" width="40" height="40" fill="#222" stroke="#ff00ff"
+                                    stroke-width="2" />
+                                <text x="20" y="25" fill="#fff" text-anchor="middle">A</text>
+                                <text x="20" y="55" fill="#888" font-size="10" text-anchor="middle">0</text>
+
+                                <rect x="40" y="0" width="40" height="40" fill="#222" stroke="#ff00ff"
+                                    stroke-width="2" />
+                                <text x="60" y="25" fill="#fff" text-anchor="middle">B</text>
+                                <text x="60" y="55" fill="#888" font-size="10" text-anchor="middle">1</text>
+
+                                <rect x="80" y="0" width="40" height="40" fill="#222" stroke="#ff00ff"
+                                    stroke-width="2" />
+                                <text x="100" y="25" fill="#fff" text-anchor="middle">C</text>
+                                <text x="100" y="55" fill="#888" font-size="10" text-anchor="middle">2</text>
+
+                                <rect x="120" y="0" width="40" height="40" fill="#222" stroke="#ff00ff"
+                                    stroke-width="2" />
+                                <text x="140" y="25" fill="#fff" text-anchor="middle">D</text>
+                                <text x="140" y="55" fill="#888" font-size="10" text-anchor="middle">3</text>
+
+                                <rect x="160" y="0" width="40" height="40" fill="#333" stroke="#666" stroke-width="2"
+                                    stroke-dasharray="4" />
+                            </g>
+
+                            <!-- Mapping Arrows -->
+                            <text x="150" y="30" fill="#ff00ff" font-size="14" text-anchor="middle">Left Child = 2*i +
+                                1</text>
+                            <text x="150" y="50" fill="#ff00ff" font-size="14" text-anchor="middle">Right Child = 2*i +
+                                2</text>
+
+                            <!-- Arrow from A(0) to B(1) -->
+                            <path d="M30,100 Q50,70 60,100" fill="none" stroke="#ff00ff" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Trade-offs</h3>
+                <ul>
+                    <li><strong>Linked (Pointers):</strong>
+                        <ul>
+                            <li><span class="complexity-good">Pros:</span> Dynamic size, easy insertion/deletion.</li>
+                            <li><span class="complexity-bad">Cons:</span> Extra memory for pointers, cache misses (nodes
+                                scattered in RAM).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Array (Contiguous):</strong>
+                        <ul>
+                            <li><span class="complexity-good">Pros:</span> Blazing fast (Cache Locality), no pointer
+                                overhead.</li>
+                            <li><span class="complexity-bad">Cons:</span> Fixed size (usually), wasted space if tree is
+                                sparse (skewed).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 5 (NEW): Tree Operations (Core DSA) -->
+        <article class="slide">
+            <h2>Tree Operations</h2>
+            <div class="content-grid">
+                <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="card">
+                        <h3>1. Searching</h3>
+                        <p>Finding a node with a specific value.</p>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+                        <p style="font-size: 0.9rem;"><strong>Avg:</strong> <span class="complexity-good">O(log
+                                N)</span><br>
+                            <strong>Worst:</strong> <span class="complexity-bad">O(N)</span> (Skewed)
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>2. Insertion</h3>
+                        <p>Adding a new node in the correct position.</p>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+                        <p style="font-size: 0.9rem;"><strong>Avg:</strong> <span class="complexity-good">O(log
+                                N)</span><br>
+                            <strong>Worst:</strong> <span class="complexity-bad">O(N)</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>3. Deletion</h3>
+                        <p>Removing a node (getting messy with children!).</p>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+                        <p style="font-size: 0.9rem;"><strong>Avg:</strong> <span class="complexity-good">O(log
+                                N)</span><br>
+                            <strong>Worst:</strong> <span class="complexity-bad">O(N)</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>4. Traversal</h3>
+                        <p>Visiting EVERY node (DFS or BFS).</p>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+                        <p style="font-size: 0.9rem;"><strong>Always:</strong> <span
+                                class="complexity-avg">O(N)</span><br>
+                            (Must visit everyone)</p>
+                    </div>
+                </div>
+
+                <!-- Complexity Viz -->
+                <div class="viz-box"
+                    style="height: 300px; background: rgba(0,0,0,0.3); border: none; position: relative;">
+                    <h3
+                        style="position: absolute; top: 5px; right: 20px; color: #aaa; font-size: 1rem; text-align: right;">
+                        Time<br>Complexity</h3>
+                    <svg width="100%" height="100%" viewBox="0 0 400 300" style="overflow: visible;">
+                        <!-- Axes -->
+                        <line x1="40" y1="260" x2="360" y2="260" stroke="#fff" stroke-width="2" /> <!-- X: N -->
+                        <line x1="40" y1="260" x2="40" y2="40" stroke="#fff" stroke-width="2" /> <!-- Y: Time -->
+                        <text x="370" y="265" fill="#fff" font-weight="bold">N</text>
+                        <text x="20" y="30" fill="#fff" font-weight="bold">Time</text>
+
+                        <!-- O(N) - Linear/Skewed -->
+                        <path d="M40,260 L300,40" fill="none" stroke="#ff3366" stroke-width="3" />
+                        <text x="310" y="50" fill="#ff3366">O(N) Skewed</text>
+
+                        <!-- O(log N) - Balanced -->
+                        <path d="M40,260 Q100,240 360,200" fill="none" stroke="#00ff99" stroke-width="3" />
+                        <text x="365" y="200" fill="#00ff99" text-anchor="end">O(log N) Balanced</text>
+
+                        <!-- O(1) - Reference -->
+                        <line x1="40" y1="250" x2="360" y2="250" stroke="#00f3ff" stroke-width="1"
+                            stroke-dasharray="4" />
+                        <text x="360" y="245" fill="#00f3ff" font-size="12" text-anchor="end">O(1) Array Index</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Why O(log N)?</h3>
+                <ul>
+                    <li><strong>Halving the Problem:</strong> In a balanced binary tree, every step down (Left or Right)
+                        eliminates <strong>half</strong> of the remaining nodes.</li>
+                    <li><strong>The Math:</strong> 2<sup>x</sup> = N → x = log<sub>2</sub>(N).</li>
+                    <li><strong>Comparison:</strong> If N = 1,000,000 nodes:
+                        <ul>
+                            <li><strong>O(N) Loop:</strong> 1,000,000 steps.</li>
+                            <li><strong>O(log N) Tree:</strong> Only ~20 steps! (That is the power of trees).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 3 (REVISED): Tree vs Graph -->
+        <article class="slide">
+            <h2>Tree vs. Graph</h2>
+            <div class="content-grid" style="align-items: center;">
+                <table class="neon-table" style="width: 100%; border-collapse: separate; border-spacing: 0 10px;">
+                    <thead>
+                        <tr>
+                            <th
+                                style="width: 20%; border-bottom: 2px solid var(--neon-cyan); padding: 15px; color: var(--neon-cyan);">
+                                Property</th>
+                            <th
+                                style="width: 40%; border-bottom: 2px solid var(--neon-green); padding: 15px; color: var(--neon-green); font-size: 1.2rem;">
+                                Tree</th>
+                            <th
+                                style="width: 40%; border-bottom: 2px solid var(--neon-pink); padding: 15px; color: var(--neon-pink); font-size: 1.2rem;">
+                                Graph</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 1. Structure -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Data Model</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);">Hierarchical</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);">Network</td>
+                        </tr>
+                        <!-- 2. Root -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Root Node</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);">Unique (One)</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);">None (Democracy)</td>
+                        </tr>
+                        <!-- 3. Parents -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Parents</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);">Max 1 Parent</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);">Unlimited</td>
+                        </tr>
+                        <!-- 4. Cycles -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Cycles</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);"><span
+                                    class="complexity-good">Impossible</span> (Acyclic)</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);"><span
+                                    class="complexity-bad">Allowed</span> (Cyclic)</td>
+                        </tr>
+                        <!-- 5. Path -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Connectivity</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);">1 Unique Path</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);">Multiple Paths</td>
+                        </tr>
+                        <!-- 6. Edges -->
+                        <tr style="background: rgba(255,255,255,0.03);">
+                            <td style="padding: 12px; font-weight: bold; color: #aaa;">Edge Count</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-green);">Exactly N-1</td>
+                            <td style="padding: 12px; border-left: 3px solid var(--neon-pink);">0 to N*(N-1)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="diagram-container"
+                    style="background: transparent; border: none; flex-direction: column; gap: 3rem;">
+                    <!-- Tree SVG -->
+                    <div style="text-align: center;">
+                        <h3 style="color: var(--neon-green);">Tree</h3>
+                        <svg width="200" height="120" style="overflow: visible;">
+                            <line x1="100" y1="20" x2="60" y2="80" stroke="#00ff99" stroke-width="2" />
+                            <line x1="100" y1="20" x2="140" y2="80" stroke="#00ff99" stroke-width="2" />
+
+                            <circle cx="100" cy="20" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                            <circle cx="60" cy="80" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                            <circle cx="140" cy="80" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <!-- Graph SVG -->
+                    <div style="text-align: center;">
+                        <h3 style="color: #ff3366;">Graph</h3>
+                        <svg width="200" height="120" style="overflow: visible;">
+                            <line x1="100" y1="20" x2="60" y2="80" stroke="#ff3366" stroke-width="2" />
+                            <line x1="100" y1="20" x2="140" y2="80" stroke="#ff3366" stroke-width="2" />
+                            <line x1="60" y1="80" x2="140" y2="80" stroke="#ff3366" stroke-width="2" />
+                            <!-- Cycle -->
+
+                            <circle cx="100" cy="20" r="15" fill="#050a14" stroke="#ff3366" stroke-width="2" />
+                            <circle cx="60" cy="80" r="15" fill="#050a14" stroke="#ff3366" stroke-width="2" />
+                            <circle cx="140" cy="80" r="15" fill="#050a14" stroke="#ff3366" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Technical Distinctions</h3>
+                <ul>
+                    <li><strong>DAGs (Directed Acyclic Graphs):</strong> These sit between Trees and Graphs.
+                        <ul>
+                            <li>Like trees: No cycles.</li>
+                            <li>Like graphs: A node can have multiple parents (e.g., Diamond dependency problem).
+                            </li>
+                            <li>Used in: Build systems (Webpack), Git commit history, Airflow tasks.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Traversal Differences:</strong>
+                        <ul>
+                            <li>Tree Traversal (Pre/In/Post) is unique and visits every node exactly once naturally.
+                            </li>
+                            <li>Graph Traversal (BFS/DFS) MUST maintain a `visited` hashset to prevent infinite
+                                loops in
+                                cycles.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 4: Real-Life Examples -->
+        <article class="slide">
+            <h2>Real-Life Examples</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>File Systems</h3>
+                    <p>Directories contain files and other directories. The 'Root' directory is the ultimate parent.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>DOM (HTML)</h3>
+                    <p>&lt;html&gt; is the root, &lt;body&gt; is a child. The web is built on trees.</p>
+                </div>
+                <div class="card">
+                    <h3>Org Charts</h3>
+                    <p>CEO -> VPs -> Managers. A clear hierarchy of command.</p>
+                </div>
+                <div class="card">
+                    <h3>AI Decisions</h3>
+                    <p>"Is it raining?" -> Yes/No branches -> "Take Umbrella".</p>
+                </div>
+                <div class="card">
+                    <h3>Family Tees</h3>
+                    <p>Ancestry tracking. Modeled as trees (usually).</p>
+                </div>
+                <div class="card">
+                    <h3>Routing</h3>
+                    <p>Spanning Tree Protocol (STP) prevents network loops.</p>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>System Implementation Notes</h3>
+                <ul>
+                    <li><strong>File Systems:</strong> UNIX inodes are tree nodes. Hard links can create cycles, but
+                        the
+                        logical structure remains a tree. `rm -rf` works by post-order traversal (delete children,
+                        then
+                        parent).</li>
+                    <li><strong>The DOM:</strong> `document.getElementById` is a tree search. CSS cascading relies
+                        on
+                        inheritance down the tree. React's Virtual DOM is a tree diffing algorithm.</li>
+                    <li><strong>Merkle Trees:</strong> Used in Blockchain (Bitcoin/Git). A hash tree where every
+                        leaf is
+                        data and every non-leaf is the hash of its children. Allows efficient verification of
+                        massive
+                        data sets.</li>
+                    <li><strong>Decision Trees:</strong> The basis of Random Forests and Gradient Boosting (XGBoost)
+                        in
+                        Machine Learning.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 5 (NEW): AI & Decision Trees -->
+        <article class="slide">
+            <h2>AI & Decision Trees</h2>
+            <div class="content-grid">
+                <div style="flex: 1; min-width: 300px;">
+                    <ul style="font-size: 1.1rem; line-height: 1.8;">
+                        <li><strong>What is it?</strong> A supervised machine learning model that acts like a flowchart.
+                            Break down data by asking a series of questions.</li>
+                        <li><strong>Structure:</strong>
+                            <ul>
+                                <li><strong>Root:</strong> The starting question (e.g., "Age > 18?").</li>
+                                <li><strong>Branches:</strong> The outcome of the test (Yes/No).</li>
+                                <li><strong>Leaf:</strong> The final class label or prediction.</li>
+                            </ul>
+                        </li>
+                        <li><strong>How it learns:</strong> It recursively splits data to maximize "purity" (grouping
+                            similar items together).</li>
+                    </ul>
+                </div>
+
+                <div class="viz-box"
+                    style="flex: 1; height: 400px; background: rgba(0,0,0,0.2); border: 1px solid var(--neon-cyan);">
+                    <svg width="100%" height="100%" viewBox="0 0 500 350" style="overflow: visible;">
+                        <defs>
+                            <marker id="arrow-ai" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#fff" />
+                            </marker>
+                        </defs>
+
+                        <!-- Root Node -->
+                        <rect x="200" y="20" width="100" height="50" rx="10" fill="#050a14" stroke="#00f3ff"
+                            stroke-width="2" />
+                        <text x="250" y="50" text-anchor="middle" fill="#fff" font-weight="bold">Is it Raining?</text>
+
+                        <!-- YES Branch -->
+                        <line x1="250" y1="70" x2="150" y2="150" stroke="#00ff99" stroke-width="2"
+                            marker-end="url(#arrow-ai)" />
+                        <text x="180" y="100" fill="#00ff99" font-weight="bold">YES</text>
+
+                        <!-- NO Branch -->
+                        <line x1="250" y1="70" x2="350" y2="150" stroke="#ff3366" stroke-width="2"
+                            marker-end="url(#arrow-ai)" />
+                        <text x="320" y="100" fill="#ff3366" font-weight="bold">NO</text>
+
+                        <!-- Level 2 Nodes -->
+                        <rect x="100" y="150" width="100" height="50" rx="10" fill="#050a14" stroke="#00ff99"
+                            stroke-width="2" />
+                        <text x="150" y="180" text-anchor="middle" fill="#fff">Windy?</text>
+
+                        <rect x="300" y="150" width="100" height="50" rx="10" fill="#050a14" stroke="#ff3366"
+                            stroke-width="2" />
+                        <text x="350" y="180" text-anchor="middle" fill="#fff">Sunny?</text>
+
+                        <!-- Leaf Nodes (Predictions) -->
+                        <line x1="150" y1="200" x2="100" y2="280" stroke="#888" stroke-width="2" />
+                        <rect x="60" y="280" width="80" height="40" rx="5" fill="#222" stroke="#aaa" />
+                        <text x="100" y="305" text-anchor="middle" fill="#aaa" font-size="12">Stay Home</text>
+
+                        <line x1="150" y1="200" x2="200" y2="280" stroke="#888" stroke-width="2" />
+                        <rect x="160" y="280" width="80" height="40" rx="5" fill="#222" stroke="#aaa" />
+                        <text x="200" y="305" text-anchor="middle" fill="#aaa" font-size="12">Take Car</text>
+
+                        <line x1="350" y1="200" x2="350" y2="280" stroke="#888" stroke-width="2" />
+                        <rect x="310" y="280" width="80" height="40" rx="5" fill="#222" stroke="#aaa" />
+                        <text x="350" y="305" text-anchor="middle" fill="#aaa" font-size="12">Play Tennis</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Behind the Brain</h3>
+                <ul>
+                    <li><strong>Key Metrics:</strong>
+                        <ul>
+                            <li><strong>Entropy:</strong> Measure of randomness/disorder. Aim to reduce it.</li>
+                            <li><strong>Gini Impurity:</strong> Probability of misclassifying a random element.</li>
+                        </ul>
+                    </li>
+                    <li><strong>The Forest:</strong> A single tree overfits. A <strong>Random Forest</strong> combines
+                        hundreds of trees to vote on the answer (Ensemble Learning).</li>
+                    <li><strong>Applications:</strong> Loan Default Prediction, Spam Filtering, Medical Diagnosis, Stock
+                        Movements.</li>
+                </ul>
+            </div>
+        </article>
+
+
+
+        <!-- Slide 9b (NEW): Recursive Structure -->
+        <article class="slide">
+            <h2>Recursion: The Heart of Trees</h2>
+            <div class="content-grid">
+                <div style="flex: 1;">
+                    <ul style="font-size: 1.3rem; line-height: 2;">
+                        <li><strong>Self-Similarity:</strong> A Tree is not just a collection of nodes. It's a structure
+                            defined by smaller versions of itself.</li>
+                        <li><strong>The Definition:</strong>
+                            <ul>
+                                <li>A Tree is a Root Node + Left Subtree + Right Subtree.</li>
+                                <li>Each Subtree is... <em>also a Tree</em>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Why Recursion?</strong> Because the data structure is recursive, the algorithms
+                            (DFS, Height, Insert) write themselves naturally.</li>
+                    </ul>
+                </div>
+
+                <div class="viz-box" style="flex: 1; height: 350px; border: none; background: none;">
+                    <svg width="100%" height="100%" viewBox="0 0 400 300" style="overflow: visible;">
+                        <!-- Main Tree Outline -->
+                        <rect x="10" y="10" width="380" height="280" rx="20" fill="none" stroke="#fff"
+                            stroke-dasharray="8" opacity="0.5" />
+                        <text x="30" y="40" fill="#fff" opacity="0.5">Whole Tree</text>
+
+                        <!-- Root -->
+                        <circle cx="200" cy="50" r="20" fill="#2d1b4e" stroke="#fff" stroke-width="2" />
+                        <text x="200" y="55" fill="#fff" text-anchor="middle" font-weight="bold">Root</text>
+
+                        <!-- Links -->
+                        <line x1="200" y1="70" x2="100" y2="120" stroke="#fff" stroke-width="2" />
+                        <line x1="200" y1="70" x2="300" y2="120" stroke="#fff" stroke-width="2" />
+
+                        <!-- Left Subtree Box -->
+                        <rect x="30" y="100" width="140" height="150" rx="15" fill="rgba(0, 255, 153, 0.1)"
+                            stroke="#00ff99" stroke-dasharray="4" />
+                        <text x="100" y="270" fill="#00ff99" text-anchor="middle" font-weight="bold">Left Subtree</text>
+
+                        <!-- Right Subtree Box -->
+                        <rect x="230" y="100" width="140" height="150" rx="15" fill="rgba(0, 243, 255, 0.1)"
+                            stroke="#00f3ff" stroke-dasharray="4" />
+                        <text x="300" y="270" fill="#00f3ff" text-anchor="middle" font-weight="bold">Right
+                            Subtree</text>
+
+                        <!-- Left Nodes -->
+                        <circle cx="100" cy="120" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                        <circle cx="70" cy="180" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                        <circle cx="130" cy="180" r="15" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                        <line x1="100" y1="135" x2="70" y2="180" stroke="#00ff99" />
+                        <line x1="100" y1="135" x2="130" y2="180" stroke="#00ff99" />
+
+                        <!-- Right Nodes -->
+                        <circle cx="300" cy="120" r="15" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                        <circle cx="270" cy="180" r="15" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                        <line x1="300" y1="135" x2="270" y2="180" stroke="#00f3ff" />
+                    </svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>The Recursive Leap of Faith</h3>
+                <ul>
+                    <li><strong>Base Case:</strong> The recursion stops when we hit a NULL node (or a Leaf).
+                        <code>if (!node) return;</code>
+                    </li>
+                    <li><strong>Recursive Step:</strong> Trust that the same function works on the smaller children.
+                        <code>solve(node.left); solve(node.right);</code>
+                    </li>
+                    <li><strong>Example (Count Nodes):</strong>
+                        <code>count(root) = 1 + count(root.left) + count(root.right)</code>.
+                        <br>The "1" is the root itself. The rest is delegated to the subtrees.
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 6: The Code -->
+        <article class="slide">
+            <h2>The Code</h2>
+            <div class="code-terminal">
+                <span class="comment">// C++ Node Definition</span>
+                <span class="keyword">struct</span> <span class="type">Node</span> {
+                <span class="type">int</span> data;
+                <span class="type">Node</span>* left;
+                <span class="type">Node</span>* right;
+
+                <span class="keyword">Node</span>(<span class="type">int</span> val) : data(val), left(<span
+                    class="keyword">nullptr</span>), right(<span class="keyword">nullptr</span>) {}
+                };
+
+                <span class="comment">// Usage</span>
+                <span class="type">Node</span>* root = <span class="keyword">new</span> <span
+                    class="type">Node</span>(10);
+                root->left = <span class="keyword">new</span> <span class="type">Node</span>(5);
+            </div>
+            <div class="code-terminal" style="margin-top: 2rem;">
+                <span class="comment"># Python Node Definition</span>
+                <span class="keyword">class</span> <span class="type">TreeNode</span>:
+                <span class="keyword">def</span> __init__(self, val=0, left=<span class="keyword">None</span>,
+                right=<span class="keyword">None</span>):
+                self.val = val
+                self.left = left
+                self.right = right
+
+                <span class="comment"># Usage</span>
+                root = TreeNode(10)
+                root.left = TreeNode(5)
+            </div>
+            <div class="slide-details">
+                <h3>Implementation realities</h3>
+                <ul>
+                    <li><strong>Stack Overflow:</strong> Recursive tree algorithms rely on the Call Stack. If the
+                        tree
+                        is skewed (10^5 nodes deep), you will crash with a Stack Overflow.</li>
+                    <li><strong>Iterative Solution:</strong> To solve the stack issue, use an explicit `Stack<Node*>
+                            ` or
+                            `Queue<Node*>` data structure in a `while` loop.</li>
+                    <li><strong>Memory Overhead:</strong> Every node carries 2 pointers (`left`, `right`). On a
+                        64-bit
+                        system, that's 16 bytes of overhead per integer (4 bytes). A 400% overhead! This is why
+                        Arrays
+                        (Vectors) are preferred if data is static.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 7: Tree Construction -->
+        <article class="slide">
+            <h2>Tree Construction</h2>
+
+            <p style="margin-bottom: 2rem;">Build your own tree!</p>
+            <div class="control-panel"
+                style="margin-bottom: 20px; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; align-items: flex-end;">
+
+                <div class="input-group">
+                    <label for="node-count">Count (Random Only)</label>
+                    <input type="number" id="node-count" min="1" max="63" value="15"
+                        title="Used if Custom Values is empty">
+                </div>
+
+                <div class="input-group">
+                    <label for="node-values">Custom Values (e.g. 10, 5, 20)</label>
+                    <input type="text" id="node-values" placeholder="Leave empty for random">
+                </div>
+
+                <div class="input-group">
+                    <label for="tree-type-select">Tree Type</label>
+                    <select id="tree-type-select">
+                        <option value="bst">Binary Search Tree (BST)</option>
+                        <option value="avl">AVL Tree (Balanced)</option>
+                        <option value="min-heap">Min Heap</option>
+                        <option value="max-heap">Max Heap</option>
+                        <option value="skewed">Skewed (Linked List)</option>
+                        <option value="random">Random Binary Tree</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <button id="btn-build-tree">Build Tree</button>
+                </div>
+            </div>
+            <div id="custom-tree-viz"
+                style="height: 600px; width: 100%; border: 1px solid var(--text-dim); border-radius: 12px; background: rgba(0,0,0,0.3); overflow: hidden;">
+                <svg id="svg-custom-tree" width="100%" height="100%" viewBox="0 0 1000 600"
+                    preserveAspectRatio="xMidYMid meet" style="overflow: visible;"></svg>
+            </div>
+            <div class="slide-details">
+                <h3>Building Logic</h3>
+                <ul>
+                    <li><strong>BST Property:</strong> For every node X, all keys in the Left Subtree are smaller,
+                        and
+                        all keys in the Right Subtree are larger.</li>
+                    <li><strong>Complexity:</strong>
+                        <ul>
+                            <li><strong>Best Case:</strong> O(log N) insert if tree stays balanced.</li>
+                            <li><strong>Worst Case:</strong> O(N) insert if data is already sorted (creating a
+                                linked
+                                list).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Stability:</strong> Normal BSTs are not "stable" relative to insertion order. A
+                        different insertion order produces a different tree shape, even if the final sorted content
+                        is
+                        the same.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 8: Taxonomy -->
+        <article class="slide">
+            <h2>Types of Trees</h2>
+            <div class="card-grid">
+                <div class="card" data-type="binary">
+                    <h3>Binary Tree</h3>
+                    <p>Max 2 children per node.</p>
+                </div>
+                <div class="card" data-type="bst">
+                    <h3>BST</h3>
+                    <p>Ordered: Left < Root < Right.</p>
+                </div>
+                <div class="card" data-type="avl">
+                    <h3>AVL / Red-Black</h3>
+                    <p>Self-balancing BSTs.</p>
+                </div>
+                <div class="card" data-type="btree">
+                    <h3>B-Tree</h3>
+                    <p>Wide nodes. Database optimized.</p>
+                </div>
+                <div class="card" data-type="heap">
+                    <h3>Heap</h3>
+                    <p>For Priority Queues.</p>
+                </div>
+                <div class="card" data-type="trie">
+                    <h3>Trie</h3>
+                    <p>Prefix tree for strings.</p>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Taxonomy Nuances</h3>
+                <ul>
+                    <li><strong>Space Partitioning:</strong>
+                        <ul>
+                            <li><strong>BSP Trees:</strong> Binary Space Partitioning. Used in DOOM (1993) to render
+                                3D
+                                scenes order-correctly.</li>
+                            <li><strong>KD-Trees:</strong> K-Dimensional Trees. Used for "Nearest Neighbor" search
+                                in
+                                multi-dimensional space (e.g., color matching).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Splay Trees:</strong> Self-adjusting trees that move accessed nodes to the root.
+                        Great
+                        for caches (temporal locality).</li>
+                    <li><strong>Heaps:</strong> A Complete Binary Tree where Parent > Children (Max Heap). Not
+                        sorted
+                        like a BST!</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 9 (NEW): Types of Binary Trees -->
+        <article class="slide">
+            <h2>Types of Binary Trees</h2>
+            <div class="card-grid">
+                <div class="card" data-type="full-bt">
+                    <h3>Full Binary Tree</h3>
+                    <p>0 or 2 children.</p>
+                </div>
+                <div class="card" data-type="complete-bt">
+                    <h3>Complete Binary Tree</h3>
+                    <p>Filled left-to-right.</p>
+                </div>
+                <div class="card" data-type="perfect-bt">
+                    <h3>Perfect Binary Tree</h3>
+                    <p>All levels full.</p>
+                </div>
+                <div class="card" data-type="skewed-bt">
+                    <h3>Skewed Binary Tree</h3>
+                    <p>Degenerates to list.</p>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Shape Matters</h3>
+                <ul>
+                    <li><strong>Full:</strong> Efficient for certain compression algos (Huffman).</li>
+                    <li><strong>Complete:</strong> Critical for Array-based Heaps (no gaps in array).</li>
+                    <li><strong>Perfect:</strong> The theoretical ideal. Max nodes for min height.</li>
+                    <li><strong>Skewed:</strong> The performance killer. O(N) operations.</li>
+                </ul>
+            </div>
+        </article>
+
+
+
+
+
+
+        <!-- Slide 10 (REVISED): AVL Rotations -->
+
+
+        <!-- Slide 11: Binary Tree Properties Math -->
+        <article class="slide">
+            <h2>The Math of Trees</h2>
+            <div class="content-grid">
+                <ul>
+                    <li>Max Nodes at Level L: <strong>2^L</strong></li>
+                    <li>Total Nodes for Height H: <strong>2^(H+1) - 1</strong></li>
+                    <li>Min Height for N Nodes: <strong>log2(N)</strong></li>
+                </ul>
+                <div
+                    style="background: rgba(188, 19, 254, 0.1); border: 1px solid var(--neon-purple); padding: 2rem; border-radius: 12px; text-align: center;">
+                    <h3 style="color: var(--neon-purple);">Power of Logarithms</h3>
+                    <p style="font-size: 1.2rem; color: #fff;">1,000,000 Items</p>
+                    <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0;">
+                    <p>Linear Search: <strong>1,000,000</strong> Steps</p>
+                    <p style="color: var(--neon-cyan); font-weight: bold; font-size: 1.5rem;">Binary Search: ~20
+                        Steps
+                    </p>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Combinatorics (Catalan Numbers)</h3>
+                <ul>
+                    <li><strong>Question:</strong> How many unique Binary Search Trees can you build with N keys?
+                    </li>
+                    <li><strong>Answer:</strong> The Nth Catalan Number: C<sub>n</sub> = (2n)! / [ (n+1)! * n! ]</li>
+                    <li><strong>Example:</strong> For N=3 keys (1,2,3), there are 5 possible BST structures. For
+                        N=10,
+                        there are 16,796. This explosion illustrates why we need algorithms to find the
+                        <em>best</em>
+                        (balanced) one.
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 12 (NEW): Expression Trees -->
+        <article class="slide">
+            <h2>Expression Trees</h2>
+            <p>Representation of Mathematical Logic.</p>
+            <div class="content-grid">
+                <div>
+                    <p>Expression: <strong>(3 + 5) * 2</strong></p>
+                    <ul>
+                        <li><strong>Internal Nodes:</strong> Operators (+, -, *, /)</li>
+                        <li><strong>Leaves:</strong> Operands (Numbers, Variables)</li>
+                        <li><strong>Post-Order Traversal:</strong> Gives postfix notation (Reverse Polish) required
+                            for
+                            evaluation.</li>
+                    </ul>
+                </div>
+                <!-- Visual for (3+5)*2 -->
+                <div style="text-align: center;">
+                    <svg width="250" height="200" style="overflow: visible;">
+                        <!-- Root * -->
+                        <circle cx="125" cy="30" r="20" fill="#2d1b4e" stroke="#fff" stroke-width="2" />
+                        <text x="125" y="38" fill="white" text-anchor="middle" font-size="20">*</text>
+
+                        <!-- Left + -->
+                        <line x1="125" y1="50" x2="65" y2="100" stroke="#fff" />
+                        <circle cx="65" cy="100" r="20" fill="#2d1b4e" stroke="#fff" stroke-width="2" />
+                        <text x="65" y="108" fill="white" text-anchor="middle" font-size="20">+</text>
+
+                        <!-- Right 2 -->
+                        <line x1="125" y1="50" x2="185" y2="100" stroke="#fff" />
+                        <circle cx="185" cy="100" r="20" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                        <text x="185" y="108" fill="white" text-anchor="middle" font-size="16">2</text>
+
+                        <!-- Children of + -->
+                        <line x1="65" y1="120" x2="35" y2="170" stroke="#fff" />
+                        <circle cx="35" cy="170" r="20" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                        <text x="35" y="178" fill="white" text-anchor="middle" font-size="16">3</text>
+
+                        <line x1="65" y1="120" x2="95" y2="170" stroke="#fff" />
+                        <circle cx="95" cy="170" r="20" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                        <text x="95" y="178" fill="white" text-anchor="middle" font-size="16">5</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Compiler Internal Logic</h3>
+                <ul>
+                    <li><strong>Parsing Phase:</strong> The compiler's Lexer produces tokens (3, +, 5, *, 2). The
+                        Parser
+                        builds this Expression Tree (AST) to verify syntax correctness.</li>
+                    <li><strong>Ambiguity:</strong> Trees naturally resolve operator precedence. '*' is the parent
+                        of
+                        '+', guaranteeing it executes last (higher precedence in evaluation order).</li>
+                    <li><strong>Code Generation:</strong> A post-order traversal (Left, Right, Root) directly
+                        translates
+                        to Assembly instructions or Stack Machine operations (PUSH 3, PUSH 5, ADD, PUSH 2, MUL).
+                    </li>
+                    <li><strong>Optimization:</strong> Compilers use 'Constant Folding' on this tree. If a node and
+                        its
+                        children are constants, the compiler executes it at compile times and replaces the subtree
+                        with
+                        a single leaf.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 13 (NEW): Huffman Coding -->
+        <article class="slide">
+            <h2>Huffman Coding</h2>
+            <p>Lossless Data Compression Algorithm.</p>
+            <div class="content-grid">
+                <ul>
+                    <li><strong>Goal:</strong> Minimize total number of bits for a file.</li>
+                    <li><strong>Idea:</strong> Frequent characters get shorter paths (codes). Rare characters get
+                        deep
+                        paths.</li>
+                    <li><strong>Property:</strong> Prefix Property (No code is a prefix of another).</li>
+                </ul>
+                <div style="text-align: center;">
+                    <svg width="300" height="200" style="overflow: visible;">
+                        <!-- Root -->
+                        <circle cx="150" cy="20" r="10" fill="gray" />
+
+                        <!-- L(0) R(1) -->
+                        <line x1="150" y1="20" x2="100" y2="70" stroke="gray" />
+                        <text x="110" y="50" fill="white" font-size="10">0</text>
+                        <circle cx="100" cy="70" r="15" fill="#050a14" stroke="#00f3ff" />
+                        <text x="100" y="75" fill="white" text-anchor="middle">A</text>
+                        <text x="100" y="100" fill="gray" font-size="12" text-anchor="middle">"0"</text>
+
+                        <line x1="150" y1="20" x2="200" y2="70" stroke="gray" />
+                        <text x="190" y="50" fill="white" font-size="10">1</text>
+                        <circle cx="200" cy="70" r="10" fill="gray" />
+
+                        <!-- Deeper -->
+                        <line x1="200" y1="70" x2="170" y2="120" stroke="gray" />
+                        <circle cx="170" cy="120" r="15" fill="#050a14" stroke="#00f3ff" />
+                        <text x="170" y="125" fill="white" text-anchor="middle">B</text>
+                        <text x="170" y="150" fill="gray" font-size="12" text-anchor="middle">"10"</text>
+
+                        <line x1="200" y1="70" x2="230" y2="120" stroke="gray" />
+                        <circle cx="230" cy="120" r="15" fill="#050a14" stroke="#00f3ff" />
+                        <text x="230" y="125" fill="white" text-anchor="middle">C</text>
+                        <text x="230" y="150" fill="gray" font-size="12" text-anchor="middle">"11"</text>
+                    </svg>
+                    <p style="font-size:1rem; color:var(--text-dim); margin-top:1rem;">'A' is more frequent, so it's
+                        higher up.</p>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Compression Algorithms In-Depth</h3>
+                <ul>
+                    <li><strong>Entropy:</strong> Huffman coding approximates the 'Entropy' of the data source
+                        (Shannon's Source Coding Theorem). It is the optimal prefix code for symbol-by-symbol
+                        coding.
+                    </li>
+                    <li><strong>Implementation:</strong>
+                        <ul>
+                            <li>Step 1: Count frequency of all bytes.</li>
+                            <li>Step 2: Create leaf nodes for each byte.</li>
+                            <li>Step 3: Put all nodes in a Min-Heap.</li>
+                            <li>Step 4: Extract two smallest, merge them into a new internal node, insert back.
+                                Repeat
+                                until 1 tree remains.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Header Overhead:</strong> To decompress, the tree structure itself must be saved in
+                        the
+                        file header. This is why Huffman is bad for tiny files (header > data savings).</li>
+                    <li><strong>Adaptive Huffman:</strong> Variants (like in GZIP) update the tree dynamically as
+                        the
+                        stream is read, requiring no stored header.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 14 (NEW): Segment Trees -->
+
+
+        <!-- Slide 15 (REVISED): Specialized Trees -->
+        <article class="slide">
+            <h2>Specialized Trees</h2>
+            <p style="margin-bottom: 2rem;">Optimized structures for specific problems. <br><span
+                    style="font-size: 0.9rem; color: #888;">(Click cards for details)</span></p>
+
+            <div class="card-grid" style="grid-template-columns: 1fr 1fr; gap: 4rem; width: 90%;">
+
+                <!-- B-Tree Card -->
+                <div class="card interactive-card" onclick="showSpecializedInfo('btree')">
+                    <h3 style="color: var(--neon-purple);">B-Trees</h3>
+                    <p><strong>The Database Engine.</strong> Optimized for Disk I/O.</p>
+                    <div class="viz-box" style="height: 200px; background: none; border: none; margin-top: 1rem;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 150" style="overflow: visible;">
+                            <!-- Node -->
+                            <g transform="translate(50, 10)">
+                                <rect x="0" y="0" width="200" height="40" rx="5" fill="#2d1b4e" stroke="#bc13fe"
+                                    stroke-width="2" />
+                                <line x1="66" y1="0" x2="66" y2="40" stroke="#bc13fe" />
+                                <line x1="133" y1="0" x2="133" y2="40" stroke="#bc13fe" />
+                                <text x="33" y="25" fill="#fff" text-anchor="middle" font-size="14">100</text>
+                                <text x="100" y="25" fill="#fff" text-anchor="middle" font-size="14">200</text>
+                                <text x="166" y="25" fill="#fff" text-anchor="middle" font-size="14">300</text>
+                            </g>
+
+                            <!-- Disk Platter visual below -->
+                            <ellipse cx="150" cy="110" rx="60" ry="20" fill="none" stroke="#555" stroke-width="2" />
+                            <ellipse cx="150" cy="105" rx="60" ry="20" fill="none" stroke="#555" stroke-width="2" />
+                            <path d="M90,110 L90,130" stroke="#555" stroke-width="2" />
+                            <path d="M210,110 L210,130" stroke="#555" stroke-width="2" />
+                            <path d="M90,130 A60,20 0 0,0 210,130" stroke="#555" stroke-width="2" fill="none" />
+
+                            <!-- Connection -->
+                            <line x1="150" y1="50" x2="150" y2="90" stroke="#bc13fe" stroke-dasharray="4"
+                                marker-end="url(#arrow-term)" />
+                            <text x="160" y="80" fill="#bc13fe" font-size="10">1 I/O</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Trie Card -->
+                <div class="card interactive-card" onclick="showSpecializedInfo('trie')">
+                    <h3 style="color: var(--neon-cyan);">Tries (Prefix Trees)</h3>
+                    <p><strong>The Autocomplete King.</strong> O(L) lookup speed.</p>
+                    <div class="viz-box" style="height: 200px; background: none; border: none; margin-top: 1rem;">
+                        <svg width="100%" height="100%" viewBox="0 0 300 180" style="overflow: visible;">
+                            <!-- Root -->
+                            <circle cx="150" cy="20" r="8" fill="#fff" />
+
+                            <!-- C -->
+                            <line x1="150" y1="20" x2="150" y2="60" stroke="#00f3ff" />
+                            <circle cx="150" cy="60" r="12" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                            <text x="150" y="65" fill="#fff" text-anchor="middle" font-size="12">C</text>
+
+                            <!-- A -->
+                            <line x1="150" y1="72" x2="150" y2="108" stroke="#00f3ff" />
+                            <circle cx="150" cy="120" r="12" fill="#050a14" stroke="#00f3ff" stroke-width="2" />
+                            <text x="150" y="125" fill="#fff" text-anchor="middle" font-size="12">A</text>
+
+                            <!-- Leaves -->
+                            <!-- T -->
+                            <line x1="150" y1="132" x2="110" y2="160" stroke="#00ff99" />
+                            <circle cx="110" cy="160" r="12" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                            <text x="110" y="165" fill="#fff" text-anchor="middle" font-size="12">T</text>
+
+                            <!-- R -->
+                            <line x1="150" y1="132" x2="150" y2="160" stroke="#00ff99" />
+                            <circle cx="150" cy="160" r="12" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                            <text x="150" y="165" fill="#fff" text-anchor="middle" font-size="12">R</text>
+
+                            <!-- P -->
+                            <line x1="150" y1="132" x2="190" y2="160" stroke="#00ff99" />
+                            <circle cx="190" cy="160" r="12" fill="#050a14" stroke="#00ff99" stroke-width="2" />
+                            <text x="190" y="165" fill="#fff" text-anchor="middle" font-size="12">P</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-details" id="specialized-details">
+                <div class="btree-info">
+                    <h3><span style="color:var(--neon-purple);">B-Trees</span> Details</h3>
+                    <ul>
+                        <li><strong>Disk-Aware:</strong> Nodes are huge (e.g., 4KB) to match Disk Page sizes.</li>
+                        <li><strong>Shallow Height:</strong> A B-Tree with height 3 can store millions of keys.</li>
+                        <li><strong>Why?</strong> Reading RAM is nanoseconds. Reading Disk is milliseconds (100,000x
+                            slower). B-Trees minimize Disk Seeks.</li>
+                    </ul>
+                </div>
+                <div class="trie-info" style="display:none;">
+                    <h3><span style="color:var(--neon-cyan);">Trie</span> Details</h3>
+                    <ul>
+                        <li><strong>Prefix Sharing:</strong> "Cat", "Car", "Cap" share "C-A". We only store "C-A" once.
+                        </li>
+                        <li><strong>Speed:</strong> Lookup takes O(L) where L is word length. Constant time relative to
+                            database size!</li>
+                        <li><strong>Use Case:</strong> Search bars, Spell checkers, IP Routing tables.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Slide 16 (NEW): Quadtrees -->
+        <article class="slide">
+            <h2>Spatial Indexing (Quadtrees)</h2>
+            <p>Indexing 2D Space (Maps, Image Compression).</p>
+            <div class="content-grid">
+                <ul>
+                    <li><strong>Concept:</strong> Recursively divide 2D space into 4 quadrants (NW, NE, SW, SE).
+                    </li>
+                    <li><strong>Usage:</strong> Google Maps, Collision Detection in Games.</li>
+                    <li><strong>Efficiency:</strong> Only ignore quadrants that don't match query.</li>
+                </ul>
+                <div style="text-align: center;">
+                    <svg width="200" height="200" style="overflow: visible; border: 2px solid var(--neon-cyan);">
+                        <!-- Main Splits -->
+                        <line x1="100" y1="0" x2="100" y2="200" stroke="var(--neon-cyan)" />
+                        <line x1="0" y1="100" x2="200" y2="100" stroke="var(--neon-cyan)" />
+
+                        <!-- Sub Splits in Top Right -->
+                        <line x1="150" y1="0" x2="150" y2="100" stroke="var(--neon-cyan)" stroke-width="0.5" />
+                        <line x1="100" y1="50" x2="200" y2="50" stroke="var(--neon-cyan)" stroke-width="0.5" />
+
+                        <!-- Points -->
+                        <circle cx="30" cy="40" r="3" fill="#ff3366" />
+                        <circle cx="120" cy="20" r="3" fill="#ff3366" />
+                        <circle cx="180" cy="80" r="3" fill="#ff3366" />
+
+                        <text x="50" y="150" fill="gray" opacity="0.5">SW</text>
+                        <text x="150" y="150" fill="gray" opacity="0.5">SE</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Spatial Indexing Realities</h3>
+                <ul>
+                    <li><strong>Quadtree vs Grid:</strong> A static grid wastes memory on empty space (ocean). A
+                        Quadtree only subdivides where interesting data exists (cities), making it 'Adaptive'.</li>
+                    <li><strong>Z-Order Curve:</strong> Spatial data is often mapped to a 1D line using a Z-Order
+                        curve
+                        (Morton Code), which relates to Quadtree traversal order. This helps database locality by
+                        keeping 2D neighbors close in 1D memory.</li>
+                    <li><strong>Nearest Neighbor Search:</strong> Finding the closest gas station involves
+                        traversing
+                        the tree 'Branch and Bound' style. If a quadrant's bounding box is further than the current
+                        "best node", we prune it entirely.</li>
+                    <li><strong>R-Trees:</strong> Databases like PostGIS use R-Trees (Rectangle Trees) instead of
+                        Quadtrees because they handle overlapping shapes better. Use Quadtrees for points (like
+                        stars),
+                        R-Trees for shapes (like buildings).</li>
+                    <li><strong>Collision Detection:</strong> In game engines, checking every object against every
+                        other
+                        object is O(N^2). Quadtrees reduce this to O(N log N) by only checking collisions within the
+                        same leaf node.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 17: Complexity -->
+        <article class="slide">
+            <h2>Time Complexity</h2>
+            <table class="neon-table" style="width: 80%; margin: 0 auto;">
+                <thead>
+                    <tr>
+                        <th>Structure</th>
+                        <th>Avg Search</th>
+                        <th>Avg Insert</th>
+                        <th>Worst Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #fff; font-weight: bold;">Array</td>
+                        <td class="complexity-avg">O(N)</td>
+                        <td class="complexity-avg">O(N)</td>
+                        <td class="complexity-bad">O(N)</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #fff; font-weight: bold;">Linked List</td>
+                        <td class="complexity-avg">O(N)</td>
+                        <td class="complexity-good">O(1)*</td>
+                        <td class="complexity-bad">O(N)</td>
+                    </tr>
+                    <tr>
+                        <td style="color: var(--neon-cyan); font-weight: bold;">BST</td>
+                        <td class="complexity-good">O(log N)</td>
+                        <td class="complexity-good">O(log N)</td>
+                        <td class="complexity-bad">O(N)</td>
+                    </tr>
+                    <tr>
+                        <td style="color: var(--neon-green); font-weight: bold;">AVL / Red-Black</td>
+                        <td class="complexity-good">O(log N)</td>
+                        <td class="complexity-good">O(log N)</td>
+                        <td class="complexity-good">O(log N)</td>
+                    </tr>
+                    <tr>
+                        <td style="color: var(--neon-purple); font-weight: bold;">Tries</td>
+                        <td class="complexity-good">O(Key Len)</td>
+                        <td class="complexity-good">O(Key Len)</td>
+                        <td class="complexity-good">O(K)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-details">
+                <h3>Reality Check</h3>
+                <ul>
+                    <li><strong>Cache Locality:</strong> Arrays are contiguous in memory, making them faster for
+                        small
+                        datasets due to CPU Cache prediction. Trees involve pointer chasing, which causes Cache
+                        Misses.
+                    </li>
+                    <li><strong>Overhead:</strong> Trees use extra memory for pointers (Left/Right), often doubling
+                        memory usage compared to raw data arrays.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 18: Interactive Traversals -->
+        <article class="slide">
+            <h2>Live Traversals</h2>
+            <div class="content-grid">
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button class="btn" onclick="runTraversal('in')">In-Order (Left, Root, Right)</button>
+                    <button class="btn" onclick="runTraversal('pre')">Pre-Order (Root, Left, Right)</button>
+                    <button class="btn" onclick="runTraversal('post')">Post-Order (Left, Right, Root)</button>
+                    <p style="margin-top: 2rem; font-size: 1rem; color: gray;">Click buttons to see animation.</p>
+                </div>
+                <div class="viz-box">
+                    <svg id="tree-svg-trav"></svg>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>Traversal Use Cases</h3>
+                <ul>
+                    <li><strong>In-Order:</strong> Returns values in sorted order (for BSTs).</li>
+                    <li><strong>Pre-Order:</strong> Useful for copying a tree or saving structure to a file.</li>
+                    <li><strong>Post-Order:</strong> Useful for deleting nodes (delete children before parent) or
+                        evaluating math expressions.</li>
+                </ul>
+            </div>
+        </article>
+
+
+        <!-- Slide 19 (User's 22): Advantages vs Limitations -->
+        <article class="slide">
+            <h2>Pros & Cons of Trees</h2>
+            <div class="content-grid">
+
+                <!-- Advantages -->
+                <div class="card" style="border-top: 4px solid var(--neon-green); height: 100%;">
+                    <h3 style="color: var(--neon-green); text-align: center;">Advantages</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li style="padding-left: 0; animation-delay: 0.1s;">
+                            <span style="color: var(--neon-green); margin-right: 10px;">&#10004;</span>
+                            <strong>Fast Searching:</strong> O(log N) beats O(N) arrays.
+                        </li>
+                        <li style="padding-left: 0; animation-delay: 0.2s;">
+                            <span style="color: var(--neon-green); margin-right: 10px;">&#10004;</span>
+                            <strong>Hierarchical:</strong> Natural fit for file systems, DOMs, organization charts.
+                        </li>
+                        <li style="padding-left: 0; animation-delay: 0.3s;">
+                            <span style="color: var(--neon-green); margin-right: 10px;">&#10004;</span>
+                            <strong>Memory Efficient:</strong> Unlike Hash Tables, no pre-allocated idle space. Expands
+                            dynamically.
+                        </li>
+                        <li style="padding-left: 0; animation-delay: 0.4s;">
+                            <span style="color: var(--neon-green); margin-right: 10px;">&#10004;</span>
+                            <strong>Recursion Friendly:</strong> Simplifies code for complex traversals and cloning.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Limitations -->
+                <div class="card" style="border-top: 4px solid #ff3366; height: 100%;">
+                    <h3 style="color: #ff3366; text-align: center;">Limitations</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li style="padding-left: 0; animation-delay: 0.5s;">
+                            <span style="color: #ff3366; margin-right: 10px;">&#10006;</span>
+                            <strong>Complexity:</strong> Harder to implement/debug than simple Arrays or Linked Lists.
+                        </li>
+                        <li style="padding-left: 0; animation-delay: 0.6s;">
+                            <span style="color: #ff3366; margin-right: 10px;">&#10006;</span>
+                            <strong>Overhead:</strong> Pointers (Left/Right) consume extra RAM per node (can be +50% vs
+                            raw data).
+                        </li>
+                        <li style="padding-left: 0; animation-delay: 0.7s;">
+                            <span style="color: #ff3366; margin-right: 10px;">&#10006;</span>
+                            <strong>Balancing Act:</strong> Performance degrades to O(N) without complex balancing
+                            algorithms (AVL, Red-Black).
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="slide-details">
+                <h3>The Engineering Trade-off</h3>
+                <ul>
+                    <li><strong>Choose Trees When:</strong> You need ordered data, fast search, and frequent updates
+                        (insert/delete).</li>
+                    <li><strong>Choose Arrays When:</strong> Data is static, small, or you strictly need O(1) random
+                        access by index.</li>
+                    <li><strong>Choose Hash Maps When:</strong> You only need O(1) Lookup and don't care about order or
+                        range queries (finding "User IDs between 100-200").</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 23 (NEW): Future of Trees in AI -->
+        <article class="slide">
+            <h2>Future of Trees in AI</h2>
+            <!-- Overriding content-grid defaults to allow full width for the 3 cards -->
+            <div class="content-grid" style="display: block; width: 95%; max-width: 1600px;">
+                <div class="card-grid"
+                    style="align-items: stretch; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; width: 100%;">
+
+                    <!-- Random Forest -->
+                    <div class="card" style="display: flex; flex-direction: column;">
+                        <h3 style="color: var(--neon-green); font-size: 1.4rem;">Random Forests</h3>
+                        <p style="flex-grow: 1; font-size: 1.1rem;"><strong>The Wisdom of Crowds.</strong> Hundreds of
+                            weak trees vote on the outcome.</p>
+                        <!-- Increased height to 250px -->
+                        <div class="viz-box" style="height: 250px; background: none; border: none; margin-top: 1rem;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 150" style="overflow: visible;">
+                                <!-- Tree 1 -->
+                                <g transform="translate(30, 80)">
+                                    <circle cx="0" cy="0" r="18" fill="#2d1b4e" stroke="#00ff99" stroke-width="2" />
+                                    <line x1="0" y1="-18" x2="0" y2="-35" stroke="#00ff99" />
+                                    <circle cx="0" cy="-40" r="6" fill="#00ff99" />
+                                </g>
+                                <!-- Tree 2 -->
+                                <g transform="translate(100, 80)">
+                                    <circle cx="0" cy="0" r="18" fill="#2d1b4e" stroke="#00ff99" stroke-width="2" />
+                                    <line x1="0" y1="-18" x2="0" y2="-35" stroke="#00ff99" />
+                                    <circle cx="0" cy="-40" r="6" fill="#00ff99" />
+                                </g>
+                                <!-- Tree 3 -->
+                                <g transform="translate(170, 80)">
+                                    <circle cx="0" cy="0" r="18" fill="#2d1b4e" stroke="#00ff99" stroke-width="2" />
+                                    <line x1="0" y1="-18" x2="0" y2="-35" stroke="#00ff99" />
+                                    <circle cx="0" cy="-40" r="6" fill="#00ff99" />
+                                </g>
+
+                                <!-- Arrows to Vote -->
+                                <path d="M30,60 Q30,40 80,20" fill="none" stroke="#fff" stroke-dasharray="2"
+                                    stroke-width="1.5" />
+                                <path d="M100,60 L100,20" fill="none" stroke="#fff" stroke-dasharray="2"
+                                    stroke-width="1.5" />
+                                <path d="M170,60 Q170,40 120,20" fill="none" stroke="#fff" stroke-dasharray="2"
+                                    stroke-width="1.5" />
+
+                                <!-- Ballot Box -->
+                                <rect x="70" y="0" width="60" height="25" rx="5" fill="#00ff99" />
+                                <text x="100" y="17" text-anchor="middle" fill="#050a14" font-weight="bold"
+                                    font-size="12">VOTE</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Gradient Boosting -->
+                    <div class="card" style="display: flex; flex-direction: column;">
+                        <h3 style="color: var(--neon-cyan); font-size: 1.4rem;">Gradient Boosting</h3>
+                        <p style="flex-grow: 1; font-size: 1.1rem;"><strong>Transformation.</strong> Each tree fixes the
+                            errors of the previous one.</p>
+                        <!-- Increased height to 250px -->
+                        <div class="viz-box" style="height: 250px; background: none; border: none; margin-top: 1rem;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 150" style="overflow: visible;">
+                                <!-- Step 1 -->
+                                <rect x="10" y="40" width="50" height="50" fill="#2d1b4e" stroke="#00f3ff" rx="4" />
+                                <text x="35" y="70" text-anchor="middle" fill="#fff" font-size="12">Tree 1</text>
+
+                                <!-- Error 1 (Big) -->
+                                <rect x="10" y="100" width="50" height="15" fill="#ff3366" />
+                                <text x="35" y="130" text-anchor="middle" fill="#ff3366" font-size="10">High Err</text>
+
+                                <!-- Arrow -->
+                                <line x1="65" y1="65" x2="85" y2="65" stroke="#fff" marker-end="url(#arrow-term)"
+                                    stroke-width="2" />
+
+                                <!-- Step 2 -->
+                                <rect x="90" y="40" width="50" height="50" fill="#2d1b4e" stroke="#00f3ff" rx="4" />
+                                <text x="115" y="70" text-anchor="middle" fill="#fff" font-size="12">Tree 2</text>
+
+                                <!-- Error 2 (Medium) -->
+                                <rect x="90" y="100" width="30" height="15" fill="#ff3366" />
+
+                                <!-- Arrow -->
+                                <line x1="145" y1="65" x2="165" y2="65" stroke="#fff" marker-end="url(#arrow-term)"
+                                    stroke-width="2" />
+
+                                <!-- Step 3 -->
+                                <rect x="170" y="40" width="50" height="50" fill="#2d1b4e" stroke="#00f3ff" rx="4" />
+                                <text x="195" y="70" text-anchor="middle" fill="#fff" font-size="12">Tree 3</text>
+
+                                <!-- Error 3 (Tiny) -->
+                                <rect x="170" y="100" width="10" height="15" fill="#00ff99" />
+                                <text x="195" y="130" text-anchor="middle" fill="#00ff99" font-size="10">Fixed</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- XAI -->
+                    <div class="card" style="display: flex; flex-direction: column;">
+                        <h3 style="color: var(--neon-purple); font-size: 1.4rem;">Explainable AI</h3>
+                        <p style="flex-grow: 1; font-size: 1.1rem;"><strong>White Box.</strong> Tracing the decision
+                            path clearly vs Black Box NN.</p>
+                        <!-- Increased height to 250px -->
+                        <div class="viz-box" style="height: 250px; background: none; border: none; margin-top: 1rem;">
+                            <svg width="100%" height="100%" viewBox="0 0 200 150" style="overflow: visible;">
+                                <!-- Neural Net Mess (Background) -->
+                                <circle cx="160" cy="30" r="25" fill="none" stroke="#333" stroke-dasharray="2" />
+                                <text x="160" y="35" text-anchor="middle" fill="#333" font-size="10">NN ??</text>
+
+                                <!-- Clear Tree Path -->
+                                <circle cx="100" cy="10" r="6" fill="#fff" /> <!-- Root -->
+
+                                <!-- Path Left -->
+                                <line x1="100" y1="10" x2="50" y2="60" stroke="#bc13fe" stroke-width="4" />
+                                <circle cx="50" cy="60" r="6" fill="#bc13fe" stroke="#fff" stroke-width="2" />
+
+                                <!-- Path Right (Dim) -->
+                                <line x1="100" y1="10" x2="150" y2="60" stroke="#333" />
+                                <circle cx="150" cy="60" r="4" fill="#333" />
+
+                                <!-- Path Left-Right -->
+                                <line x1="50" y1="60" x2="80" y2="110" stroke="#bc13fe" stroke-width="4" />
+                                <circle cx="80" cy="110" r="6" fill="#bc13fe" stroke="#fff" stroke-width="2" />
+
+                                <!-- Label -->
+                                <rect x="50" y="125" width="60" height="20" rx="5" fill="#bc13fe" />
+                                <text x="80" y="140" text-anchor="middle" fill="#fff" font-size="10"
+                                    font-weight="bold">LOGIC</text>
+
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-details">
+                <h3>State of the Art</h3>
+                <ul>
+                    <li><strong>Tabular Data King:</strong> For spreadsheets/structured data, Tree-based models
+                        (XGBoost) still outperform Deep Learning in 2024.</li>
+                    <li><strong>Neural Decision Forests:</strong> New research combines the differentiability of Neural
+                        Networks with the branching logic of Trees.</li>
+                    <li><strong>Isolation Forests:</strong> Used for Anomaly Detection (Fraud). Randomly cutting trees
+                        isolates "weird" data points much faster than normal points.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Slide 21: End -->
+        <article class="slide">
+            <h1>Presented By</h1>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <span class="name">Aviral</span>
+                    <span class="id">RA2411031010006</span>
+                </div>
+                <div class="team-member">
+                    <span class="name">Abhinav</span>
+                    <span class="id">RA2411031010042</span>
+                </div>
+                <div class="team-member">
+                    <span class="name">Anusha</span>
+                    <span class="id">RA2411031010044</span>
+                </div>
+                <div class="team-member">
+                    <span class="name">Rakshita</span>
+                    <span class="id">RA2411031010046</span>
+                </div>
+                <div class="team-member">
+                    <span class="name">Harsh</span>
+                    <span class="id">RA2411031010059</span>
+                </div>
+                <div class="team-member">
+                    <span class="name">Harshil</span>
+                    <span class="id">RA2411031010062</span>
+                </div>
+            </div>
+
+            <button class="btn terminator-btn" onclick="initSignOut()">SIGN OUT</button>
+
+            <div class="slide-details">
+                <h3>System Status</h3>
+                <ul>
+                    <li><strong>Session ID:</strong> ZEPHYR-7X9-ALPHA</li>
+                    <li><strong>Clearance:</strong> Level 5 (Admin)</li>
+                    <li><strong>Objective:</strong> Knowledge Transfer Complete.</li>
+                </ul>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- Termination Overlay -->
+    <div id="termination-overlay">
+        <h1 class="term-glitch">TERMINATING ACCESS...</h1>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <p id="term-msg">DELETING CACHE...</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div id="slide-counter">1 / 19</div>
+        <button class="btn" id="btn-prev">Prev</button>
+        <button class="btn" id="btn-next">Next</button>
+        <button class="btn" id="info-btn"
+            style="margin-left: 1rem; border-color: var(--neon-purple); color: var(--neon-purple);">Details</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
